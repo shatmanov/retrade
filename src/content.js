@@ -26,7 +26,8 @@
     const {
         DEFAULT_STATUS_SET,
         STATUS_SETS,
-        STATUS_LABELS
+        STATUS_LABELS,
+        STATUS_RANKS
     } = window.REMANGA_CARD_CONFIG;
 
     let activeStatusSet = DEFAULT_STATUS_SET;
@@ -139,6 +140,7 @@
         return {
             cardId: card.id,
             cover: card.cover ?? null,
+            rank: card.rank ?? null,
             titleId: card.title.id,
             mainName: card.title.main_name ?? "",
             secondaryName: card.title.secondary_name ?? "",
@@ -152,10 +154,46 @@
 
         if (!normalized) return;
 
+        const key =
+            String(normalized.cardId);
+
+        /*
+         * Ответ без ранга не должен затирать уже известный ранг.
+         */
+        normalized.rank ??=
+            state.cards.get(key)?.rank ?? null;
+
         state.cards.set(
-            String(normalized.cardId),
+            key,
             normalized
         );
+    }
+
+    function getCardStatus(card) {
+        const status =
+            CARD_STATUSES[
+                String(card.titleId)
+            ];
+
+        if (!status) {
+            return null;
+        }
+
+        const requiredRank =
+            STATUS_RANKS[status];
+
+        /*
+         * Если статус привязан к рангу, на картах другого
+         * или неизвестного ранга его не показываем.
+         */
+        if (
+            requiredRank &&
+            card.rank !== requiredRank
+        ) {
+            return null;
+        }
+
+        return status;
     }
 
     function processExchange(exchange) {
@@ -1038,17 +1076,9 @@
 
     function renderStatus(
         container,
-        titleId
+        titleId,
+        status
     ) {
-        const status =
-            CARD_STATUSES[
-                String(titleId)
-            ];
-
-        if (!status) {
-            return false;
-        }
-
         if (
             container.querySelector(
                 ".remanga-card-status"
@@ -1103,12 +1133,10 @@
             state.cards.values()
         ) {
             const status =
-                CARD_STATUSES[
-                    String(apiCard.titleId)
-                ];
+                getCardStatus(apiCard);
 
             /*
-              * Если для title.id нет статуса,
+              * Если для карты нет статуса,
               * DOM вообще не ищем.
               */
             if (!status) {
@@ -1144,7 +1172,8 @@
                 if (
                     renderStatus(
                         container,
-                        apiCard.titleId
+                        apiCard.titleId,
+                        status
                     )
                 ) {
                     added++;

@@ -215,10 +215,10 @@
                     14652: "one-and-half", // Я стал графским ублюдком
 
                     // Только Б ранг (цена как у полуторника) + комиссия Е ранг
-                    38190: "one-and-half", // Arknights: Операторы!
-                    154864: "one-and-half", // Path to nowhere
-                    91399: "one-and-half", // Девушкипони Славное дерби
-                    12071: "one-and-half", // Наномашин
+                    38190: "one-and-half-b", // Arknights: Операторы!
+                    154864: "one-and-half-b", // Path to nowhere
+                    91399: "one-and-half-b", // Девушкипони Славное дерби
+                    12071: "one-and-half-b", // Наномашин
 
                     // Ивентовые
                     // 100576: "event"
@@ -239,7 +239,16 @@
             premium: "Прем",
             "semi-premium": "Полупрем",
             "one-and-half": "Полуторник",
+            "one-and-half-b": "Полуторник Б + Е",
             event: "Ивентовые"
+        }),
+
+        /*
+         * Статусы, которые показываются только на картах одного ранга.
+         * Ключ — тип статуса, значение — card.rank из API ReManga.
+         */
+        STATUS_RANKS: Object.freeze({
+            "one-and-half-b": "rank_b"
         })
     });
 })();
