@@ -40,6 +40,7 @@ jobs:
                       "manifest.json",
                       "popup.html",
                       "popup.js",
+                      "popup.css",
                       "src/config.js",
                       "src/content.js",
                       "src/content.css",
@@ -78,6 +79,7 @@ jobs:
                   cp -r manifest.json build/retrade/
                   cp -r popup.html build/retrade/
                   cp -r popup.js build/retrade/
+                  cp -r popup.css build/retrade/
                   cp -r src build/retrade/
                   cp -r icons build/retrade/
 
